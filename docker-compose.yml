@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  al_siraat_ai_service:
+    image: asr-live:v1
+    container_name: al_siraat_ai_service
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+      - "8765:8765"
+    volumes:
+      - ./creds:/app/creds
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://0.0.0.0:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - alsiraat-net
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+              count: all
+
+networks:
+  alsiraat-net:
+    driver: bridge

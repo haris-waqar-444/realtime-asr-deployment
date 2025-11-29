@@ -1,0 +1,29 @@
+# Ignore all log files
+*.log
+
+# Ignore Python cache files
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore a specific directory and its contents
+logs/
+moved_audio_files/
+qaida_saved_audio/
+quran_saved_audio/
+deleted_qaida/
+deleted_quran/
+#firebase/
+.vscode/
+.venv/
+.gitignore
+asr_wave2vec2_arabic_30_sec/
+test.py
+gcs/
+gcp.sh
+lesson1/
+lesson1_extract.py
+lesson1.tar.gz
+.git/
+start.sh
